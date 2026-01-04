@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kids Food Ideas</title>
+  <style>
+    :root {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: #1f2933;
+      background: #f7fafc;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+    .app {
+      width: 100%;
+      max-width: 800px;
+      padding: 24px;
+      box-sizing: border-box;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+    }
+    p {
+      margin: 0 0 16px;
+      color: #52606d;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 8px 20px rgba(31, 41, 55, 0.05);
+      margin-bottom: 16px;
+    }
+    .ideas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .idea {
+      padding: 12px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      font-size: 15px;
+      line-height: 1.4;
+    }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      background: #2563eb;
+      color: #fff;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    button:hover { background: #1d4ed8; }
+    .random-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .random-idea {
+      flex: 1;
+      padding: 12px;
+      border-radius: 8px;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      color: #1e3a8a;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h1>Food Ideas for Kids</h1>
+    <p>Quick, tasty, and kid-friendly meal and snack ideas.</p>
+
+    <div class="card">
+      <h3>Get a quick random idea</h3>
+      <div class="random-box">
+        <div class="random-idea" id="randomIdea">Click the button for an idea!</div>
+        <button id="randomBtn">Give me one</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Breakfast Ideas</h3>
+      <div class="ideas" id="breakfast"></div>
+    </div>
+
+    <div class="card">
+      <h3>Lunch Ideas</h3>
+      <div class="ideas" id="lunch"></div>
+    </div>
+
+    <div class="card">
+      <h3>Dinner Ideas</h3>
+      <div class="ideas" id="dinner"></div>
+    </div>
+
+    <div class="card">
+      <h3>Snacks & Sides</h3>
+      <div class="ideas" id="snacks"></div>
+    </div>
+  </div>
+
+  <script>
+    const data = {
+      breakfast: [
+        'Banana pancakes with a drizzle of honey',
+        'Scrambled eggs with cheese and whole-grain toast',
+        'Yogurt parfait with berries and granola',
+        'Oatmeal topped with banana slices and peanut butter',
+        'Mini bagels with cream cheese and cucumber',
+        'Fruit smoothie with spinach and yogurt',
+        'French toast sticks with apple slices',
+        'Waffles topped with strawberries and whipped cream'
+      ],
+      lunch: [
+        'Turkey and cheese roll-ups with carrot sticks',
+        'Grilled cheese sandwich with tomato soup for dipping',
+        'Mini quesadillas with beans and melted cheddar',
+        'Pasta with butter, parmesan, and peas',
+        'Chicken salad wraps with lettuce and cucumber',
+        'Hummus with pita triangles and cherry tomatoes',
+        'Mini pita pockets with tuna and sweet corn',
+        'Mac and cheese with steamed broccoli on the side'
+      ],
+      dinner: [
+        'Baked chicken tenders with sweet potato fries',
+        'Spaghetti with meatballs and hidden veggie sauce',
+        'Mini turkey meatloaves with mashed potatoes',
+        'Stir-fried rice with egg, peas, and carrots',
+        'Cheese and spinach stuffed pasta shells',
+        'Sheet-pan salmon bites with roasted veggies',
+        'Taco night: ground turkey, cheese, lettuce, mild salsa',
+        'Homemade pizza on flatbread with mozzarella and veggies'
+      ],
+      snacks: [
+        'Apple slices with peanut butter or sunflower butter',
+        'Cheese cubes with whole-grain crackers',
+        'Cucumber and carrot sticks with ranch dip',
+        'Yogurt tubes frozen for a cool treat',
+        'Trail mix with cereal, raisins, and pretzels',
+        'Sliced grapes and mini mozzarella balls',
+        'Energy bites with oats, nut butter, and honey',
+        'Popcorn (lightly salted) with a sprinkle of parmesan'
+      ]
+    };
+
+    function renderIdeas() {
+      Object.entries(data).forEach(([section, items]) => {
+        const container = document.getElementById(section);
+        container.innerHTML = items.map(item => `<div class="idea">${item}</div>`).join('');
+      });
+    }
+
+    function randomIdea() {
+      const all = Object.values(data).flat();
+      const pick = all[Math.floor(Math.random() * all.length)];
+      document.getElementById('randomIdea').textContent = pick;
+    }
+
+    document.getElementById('randomBtn').addEventListener('click', randomIdea);
+    renderIdeas();
+  </script>
+</body>
+</html>
